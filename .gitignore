@@ -13,6 +13,7 @@ wheels/
 data/
 
 # Notebooks / tooling
+notebooks/scratch/
 .ipynb_checkpoints/
 .ruff_cache/
 
