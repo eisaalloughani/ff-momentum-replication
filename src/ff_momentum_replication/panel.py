@@ -29,7 +29,9 @@ def load_panel() -> pd.DataFrame:
 def run_panel_regressions(panel: pd.DataFrame) -> dict:
     """Estimate each specification in SPECS with pyfixest."""
     return {
-        name: pf.feols(f"ret ~ {signal} + rev | {fe}", data=panel, vcov={"CRV1": cluster})
+        name: pf.feols(
+            f"ret ~ {signal} + rev | {fe}", data=panel, vcov={"CRV1": cluster}
+        )
         for name, (signal, fe, cluster) in SPECS.items()
     }
 
@@ -45,7 +47,9 @@ def check_against_linearmodels(panel: pd.DataFrame, tol: float = 1e-8) -> None:
     lm_fit = PanelOLS.from_formula(
         "ret ~ mom + rev + EntityEffects + TimeEffects",
         data=panel.set_index(["ticker", "date"]),
-    ).fit(cov_type="clustered", cluster_entity=True, cluster_time=True, group_debias=True)
+    ).fit(
+        cov_type="clustered", cluster_entity=True, cluster_time=True, group_debias=True
+    )
 
     for ours, theirs, label in [
         (pf_fit.coef(), lm_fit.params, "coefficients"),

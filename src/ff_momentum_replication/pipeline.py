@@ -1,6 +1,13 @@
 """Run the full pipeline from raw downloads to results."""
 
-from ff_momentum_replication import clean, download, momentum, panel, regressions, stocks
+from ff_momentum_replication import (
+    clean,
+    download,
+    momentum,
+    panel,
+    regressions,
+    stocks,
+)
 
 
 def main() -> None:

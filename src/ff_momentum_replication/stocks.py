@@ -7,21 +7,69 @@ from ff_momentum_replication.paths import DATA_PROCESSED, DATA_RAW, ROOT
 
 TICKERS = [
     # Technology
-    "AAPL", "MSFT", "IBM", "INTC", "CSCO", "ORCL", "TXN", "QCOM", "ADBE", "AMZN",
+    "AAPL",
+    "MSFT",
+    "IBM",
+    "INTC",
+    "CSCO",
+    "ORCL",
+    "TXN",
+    "QCOM",
+    "ADBE",
+    "AMZN",
     # Financials
-    "JPM", "BAC", "WFC", "C", "AXP", "GS", "MS", "USB",
+    "JPM",
+    "BAC",
+    "WFC",
+    "C",
+    "AXP",
+    "GS",
+    "MS",
+    "USB",
     # Health care
-    "JNJ", "PFE", "MRK", "ABT", "LLY", "BMY", "AMGN", "MDT", "UNH",
+    "JNJ",
+    "PFE",
+    "MRK",
+    "ABT",
+    "LLY",
+    "BMY",
+    "AMGN",
+    "MDT",
+    "UNH",
     # Energy
-    "XOM", "CVX", "COP", "SLB",
+    "XOM",
+    "CVX",
+    "COP",
+    "SLB",
     # Consumer
-    "PG", "KO", "PEP", "WMT", "HD", "MCD", "NKE", "COST", "LOW", "TGT",
+    "PG",
+    "KO",
+    "PEP",
+    "WMT",
+    "HD",
+    "MCD",
+    "NKE",
+    "COST",
+    "LOW",
+    "TGT",
     # Industrials
-    "GE", "MMM", "CAT", "BA", "HON", "LMT", "UPS", "DE",
+    "GE",
+    "MMM",
+    "CAT",
+    "BA",
+    "HON",
+    "LMT",
+    "UPS",
+    "DE",
     # Communication
-    "T", "VZ", "DIS", "CMCSA",
+    "T",
+    "VZ",
+    "DIS",
+    "CMCSA",
     # Utilities
-    "NEE", "DUK", "SO",
+    "NEE",
+    "DUK",
+    "SO",
 ]
 START = "1999-01-01"
 PRICES_RAW = DATA_RAW / "yf_daily_close.parquet"
@@ -80,5 +128,7 @@ def save_panel() -> pd.DataFrame:
 if __name__ == "__main__":
     panel = save_panel()
     print(f"wrote {PANEL.relative_to(ROOT)}: {len(panel):,} stock-months")
-    print(f"{panel['ticker'].nunique()} tickers, "
-          f"{panel['date'].min():%Y-%m} to {panel['date'].max():%Y-%m}")
+    print(
+        f"{panel['ticker'].nunique()} tickers, "
+        f"{panel['date'].min():%Y-%m} to {panel['date'].max():%Y-%m}"
+    )

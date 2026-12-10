@@ -86,7 +86,10 @@ def paper_table(results: Results) -> pd.DataFrame:
         cells[("N", "coef")] = str(int(res.nobs))
         columns[key] = cells
 
-    rows = [(t, s) for t in TERMS for s in ("coef", "t")] + [("R2", "coef"), ("N", "coef")]
+    rows = [(t, s) for t in TERMS for s in ("coef", "t")] + [
+        ("R2", "coef"),
+        ("N", "coef"),
+    ]
     table = pd.DataFrame(columns).reindex(rows).fillna("")
     table.index = [
         ("alpha (%/mo)" if t == "Intercept" else t) if s == "coef" else ""
