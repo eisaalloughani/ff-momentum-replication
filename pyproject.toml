@@ -1,7 +1,7 @@
 [project]
 name = "ff-momentum-replication"
 version = "0.1.0"
-description = "Add your description here"
+description = "Replication of the momentum factor from Ken French's data library, with factor regressions and stock-level panel regressions."
 readme = "README.md"
 authors = [
     { name = "Eisa Alloughani", email = "17132283+eisaalloughani@users.noreply.github.com" }
@@ -20,7 +20,7 @@ dependencies = [
 ]
 
 [project.scripts]
-ff-momentum-replication = "ff_momentum_replication:main"
+ff-momentum = "ff_momentum_replication.pipeline:main"
 
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14.0"]

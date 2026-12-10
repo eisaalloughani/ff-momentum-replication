@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from ff-momentum-replication!")
+"""Momentum factor replication using the Ken French Data Library and Yahoo Finance."""

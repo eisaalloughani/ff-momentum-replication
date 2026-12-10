@@ -69,13 +69,16 @@ def build_panel(close: pd.DataFrame) -> pd.DataFrame:
     return panel.dropna().reset_index()
 
 
-if __name__ == "__main__":
+def save_panel() -> pd.DataFrame:
+    """Build the stock-month panel from cached prices and write it to data/processed."""
     panel = build_panel(download_prices())
     PANEL.parent.mkdir(parents=True, exist_ok=True)
     panel.to_parquet(PANEL, index=False)
+    return panel
 
+
+if __name__ == "__main__":
+    panel = save_panel()
     print(f"wrote {PANEL.relative_to(ROOT)}: {len(panel):,} stock-months")
     print(f"{panel['ticker'].nunique()} tickers, "
           f"{panel['date'].min():%Y-%m} to {panel['date'].max():%Y-%m}")
-    print(panel.head(3))
-    print(panel[["ret", "mom", "rev"]].describe().T.round(3))
